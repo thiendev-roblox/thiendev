@@ -1,4 +1,5 @@
 function chao() {
-  alert("Chào bạn! Đây là thông báo từ thieejnDev và JavaScript.");
+  alert("Chào bạn! Đây là thông báo từ thiện Dev và JavaScript.");
 }
+
 

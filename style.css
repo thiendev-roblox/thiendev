@@ -1,23 +1,410 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f5f5;
-  text-align: center;
-  padding: 50px;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #171717;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
 }
 
+/* MAIN CONTAINER */
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* PROFILE CARD */
+.profile-card {
+    background: #ffffff;
+
+    padding: 40px 30px;
+
+    border: 1px solid #e5e5e5;
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.04);
+}
+
+/* AVATAR */
+.avatar-wrapper {
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 115px;
+    height: 115px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 3px solid #171717;
+}
+
+/* NAME */
 h1 {
-  color: #0077cc;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+
+    margin-bottom: 8px;
 }
 
-button {
-  padding: 10px 20px;
-  background: #0077cc;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
+/* ROLE */
+.role {
+    color: #777777;
+    font-size: 14px;
+
+    margin-bottom: 18px;
 }
 
-button:hover {
-  background: #005fa3;
+/* STATUS */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #f3f3f3;
+
+    padding: 8px 13px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    color: #444444;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* DESCRIPTION */
+.description {
+    margin: 24px 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #555555;
+}
+
+/* SKILLS */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    gap: 8px;
+
+    margin-bottom: 25px;
+}
+
+.skills span {
+    padding: 7px 13px;
+
+    background: #171717;
+    color: #ffffff;
+
+    border-radius: 6px;
+
+    font-size: 12px;
+}
+
+/* SOCIAL LINKS */
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.social-links a {
+    text-decoration: none;
+
+    color: #171717;
+    background: #ffffff;
+
+    border: 1px solid #dddddd;
+
+    padding: 10px 16px;
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.social-links a:hover {
+    background: #171717;
+    color: #ffffff;
+    border-color: #171717;
+}
+
+/* DIVIDER */
+.divider {
+    height: 1px;
+    background: #eeeeee;
+
+    margin: 30px 0 20px;
+}
+
+/* FOOTER */
+footer {
+    color: #999999;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+
+/* =========================
+   THIENDEV BIO - ANIMATION
+========================= */
+
+/* Background animation */
+body {
+    animation: backgroundFade 1s ease;
+}
+
+/* Profile card entrance */
+.profile-card {
+    animation: cardEnter 0.9s cubic-bezier(.2,.8,.2,1) both;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+}
+
+/* Avatar animation */
+.avatar {
+    animation: avatarEnter 1s ease both;
+    transition: transform 0.4s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.08) rotate(4deg);
+}
+
+/* Name animation */
+h1 {
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+/* Text animation */
+.role {
+    animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.status {
+    animation: fadeUp 0.8s ease 0.4s both;
+}
+
+.description {
+    animation: fadeUp 0.8s ease 0.5s both;
+}
+
+/* Skills animation */
+.skills span {
+    animation: fadeUp 0.6s ease both;
+    transition: transform 0.25s ease,
+                background 0.25s ease;
+}
+
+.skills span:nth-child(1) { animation-delay: 0.55s; }
+.skills span:nth-child(2) { animation-delay: 0.65s; }
+.skills span:nth-child(3) { animation-delay: 0.75s; }
+.skills span:nth-child(4) { animation-delay: 0.85s; }
+
+.skills span:hover {
+    background: #555;
+    transform: translateY(-4px);
+}
+
+/* Social button animation */
+.social-links a {
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                color 0.25s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-5px);
+}
+
+/* Footer */
+footer {
+    animation: fadeUp 0.8s ease 0.9s both;
+}
+
+/* Keyframes */
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes avatarEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes backgroundFade {
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* MUSIC PLAYER */
+
+.music-player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 15px;
+    margin-top: 25px;
+
+    background: #f7f7f7;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.music-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #999999;
+}
+
+.music-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.music-button {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #171717;
+    color: white;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+    background: #444444;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 10px;
+    color: #888888;
+}
+
+.volume-control input {
+    width: 65px;
+    accent-color: #171717;
+}
+
+@media (max-width: 360px) {
+    .music-player {
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .volume-control input {
+        width: 45px;
+    }
 }
